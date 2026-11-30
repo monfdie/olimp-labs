@@ -33,18 +33,6 @@
   font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   line-height: 1.55;
 }
-.about-hero-copy > .about-muted {
-  max-width: 31rem;
-  margin-top: 1.25rem;
-  font-size: 0.875rem;
-}
-.about-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: 2rem;
-}
 .about-button {
   display: inline-flex;
   min-height: 3.5rem;
@@ -72,7 +60,6 @@
   object-fit: cover;
   object-position: 62% center;
 }
-.about-hero-visual figcaption,
 .about-team figcaption {
   display: flex;
   justify-content: space-between;
@@ -256,11 +243,6 @@
   .about-story-grid {
     gap: 2rem;
   }
-  .about-actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
 }
 @media (max-width: 767px) {
   .about-breadcrumb {
@@ -320,8 +302,5 @@
   }
   .about-hero-visual img {
     height: 17rem;
-  }
-  .about-hero-visual figcaption {
-    font-size: 0.5rem;
   }
 }

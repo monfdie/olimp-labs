@@ -39,6 +39,9 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--space-6);
 }
+html.contact-page {
+  scroll-behavior: auto;
+}
 body {
   margin: 0;
   background: var(--color-background);
@@ -206,8 +209,8 @@ textarea {
 
 /* Keep the resting border subtle and use the brand accent for interaction. */
 :is(.plan-card, .membership-card) {
-  border: 1px solid var(--card-accent, var(--color-border));
-  box-shadow: inset 0 3px 0 var(--card-accent, transparent);
+  border: 1px solid var(--card-border, var(--color-border));
+  box-shadow: inset 0 3px 0 var(--card-border, transparent), var(--card-glow, 0 0 transparent);
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 :is(.plan-card .eyebrow, .membership-duration) {
@@ -215,28 +218,36 @@ textarea {
   transition: color var(--transition);
 }
 :is(.button, .about-button, .membership-buy, #mobile-menu > a, #menu-toggle) {
-  border: 1px solid var(--button-fill, var(--card-accent, var(--color-input-border)));
-  background-color: var(--button-fill, var(--card-accent, transparent));
+  border: 1px solid var(--button-border, var(--card-border, var(--color-input-border)));
+  background-color: var(--button-fill, var(--card-fill, transparent));
   color: var(--button-text, var(--card-button-text, var(--color-text)));
   transition: background-color var(--transition), border-color var(--transition),
     color var(--transition), translate var(--transition);
 }
 :is(.plan-card, .membership-card):has(:focus-visible) {
   --card-accent: var(--color-accent);
-  --card-button-text: var(--color-background);
+  --card-border: var(--color-highlight);
+  --card-fill: var(--color-highlight-fill);
+  --card-button-text: var(--color-highlight-ink);
+  --card-glow: var(--highlight-shadow);
 }
 :is(.button, .about-button, .membership-buy, #mobile-menu > a, #menu-toggle):not(:disabled):focus-visible {
-  --button-fill: var(--color-accent);
-  --button-text: var(--color-background);
+  --button-border: var(--color-highlight);
+  --button-fill: var(--color-highlight-fill);
+  --button-text: var(--color-highlight-ink);
 }
 @media (hover: hover) {
   :is(.plan-card, .membership-card):hover {
     --card-accent: var(--color-accent);
-    --card-button-text: var(--color-background);
+    --card-border: var(--color-highlight);
+    --card-fill: var(--color-highlight-fill);
+    --card-button-text: var(--color-highlight-ink);
+    --card-glow: var(--highlight-shadow);
   }
   :is(.button, .about-button, .membership-buy, #mobile-menu > a, #menu-toggle):not(:disabled):hover {
-    --button-fill: var(--color-accent);
-    --button-text: var(--color-background);
+    --button-border: var(--color-highlight);
+    --button-fill: var(--color-highlight-fill);
+    --button-text: var(--color-highlight-ink);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -247,6 +258,10 @@ textarea {
 
 :root {
   color-scheme: dark;
+  --color-highlight: var(--color-accent);
+  --color-highlight-fill: var(--color-highlight);
+  --color-highlight-ink: var(--color-background);
+  --highlight-shadow: 0 0 0 1px var(--color-highlight), 0 6px 22px color-mix(in srgb, var(--color-highlight) 20%, transparent);
   --feedback-error: #ff9090;
   --feedback-valid: #7dda9a;
 }
@@ -259,6 +274,9 @@ textarea {
   --color-muted: #505d4f;
   --color-accent: #496400;
   --color-accent-hover: #395000;
+  --color-highlight: #688e00;
+  --color-highlight-fill: #d9f698;
+  --color-highlight-ink: var(--color-text);
   --color-focus: #006e78;
   --color-border: #cad3c4;
   --color-input-border: #788474;
@@ -292,8 +310,35 @@ textarea {
   color: var(--color-accent);
 }
 .theme-switch:is(:hover, :focus-visible) {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--color-highlight);
+  background: var(--color-highlight-fill);
+  color: var(--color-highlight-ink);
+}
+
+:is(.trainer-catalog-card, .about-card, .club-card, .trainer-detail, .feedback-form, .gallery-photo) {
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+:is(.trainer-catalog-card, .about-card, .club-card, .trainer-detail, .feedback-form, .gallery-photo):focus-within {
+  border-color: var(--color-highlight);
+  box-shadow: var(--highlight-shadow);
+}
+:is(.site-header, .site-footer) .logo {
+  transition: filter var(--transition);
+}
+@media (hover: hover) {
+  :is(.trainer-catalog-card, .about-card, .club-card, .trainer-detail, .feedback-form, .gallery-photo):hover {
+    border-color: var(--color-highlight);
+    box-shadow: var(--highlight-shadow);
+  }
+  :is(.site-header, .site-footer) .logo:hover {
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-highlight) 70%, transparent));
+  }
+  [data-theme="light"] :is(.site-header, .site-footer) nav a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: var(--color-highlight);
+    text-underline-offset: 0.25em;
+  }
 }
 @media (max-width: 1279px) {
   .theme-switch { margin-inline-start: auto; }
