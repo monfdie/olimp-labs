@@ -119,10 +119,6 @@
   transition: transform 200ms ease;
 }
 
-.gallery-photo:hover {
-  border-color: var(--color-accent);
-}
-
 .gallery-photo:hover img {
   transform: scale(1.035);
 }
@@ -147,9 +143,9 @@
 
 .gallery-photo:hover .gallery-expand,
 .gallery-photo:focus-visible .gallery-expand {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-background);
+  border-color: var(--color-highlight);
+  background: var(--color-highlight-fill);
+  color: var(--color-highlight-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

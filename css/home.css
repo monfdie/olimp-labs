@@ -95,30 +95,22 @@
   font-size: clamp(2.5rem, 4.5vw, 4.5rem);
   line-height: 1.04;
 }
-:is(.home-feature, .home-visit-card, .home-final, .home-frame, .hero-image img, .feedback-form) {
+:is(.home-feature, .home-visit-card, .home-final, .home-frame, .hero-image img) {
   transition: border-color var(--transition), box-shadow var(--transition);
 }
-:is(.home-feature, .home-visit-card, .home-final, .feedback-form):focus-within {
-  border-color: var(--color-accent);
+:is(.home-feature, .home-visit-card, .home-final):focus-within {
+  border-color: var(--color-highlight);
 }
 @media (hover: hover) {
-  :is(.home-feature, .home-visit-card, .home-final, .home-frame, .feedback-form):hover,
+  :is(.home-feature, .home-visit-card, .home-final, .home-frame):hover,
   .hero-image:hover img {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 1px var(--color-accent), 0 6px 22px color-mix(in srgb, var(--color-accent) 14%, transparent);
+    border-color: var(--color-highlight);
+    box-shadow: var(--highlight-shadow);
   }
-  :is(.hero-copy, .home-about, .home-final, #main) :is(h1, h2, h3, p, figcaption),
-  :is(.site-header, .site-footer) .logo {
-    transition: color var(--transition), filter var(--transition);
+  #main :is(h1, h2, h3, p, figcaption) {
+    transition: color var(--transition);
   }
-  #main :is(h1, h2, h3, p, figcaption):hover,
-  .feedback-policy summary:hover {
+  #main :is(h1, h2, h3, p, figcaption):hover {
     color: var(--color-accent);
-  }
-  .logo:hover {
-    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-accent) 70%, transparent));
-  }
-  .feedback-form :is(input, select, textarea):hover {
-    border-color: var(--color-accent);
   }
 }

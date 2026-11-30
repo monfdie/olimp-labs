@@ -23,6 +23,15 @@
   color: var(--color-text);
 }
 
+@media (hover: hover) {
+  .feedback-form :where(input:not([type="checkbox"]), textarea, select):hover {
+    border-color: var(--color-highlight);
+  }
+  .feedback-policy summary:hover {
+    color: var(--color-accent);
+  }
+}
+
 .feedback-form :is(input, textarea)::placeholder {
   color: var(--color-muted);
 }

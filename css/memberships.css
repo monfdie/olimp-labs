@@ -20,7 +20,9 @@
   font-size: 0.875rem;
 }
 .membership-filters button:hover {
-  border-color: var(--color-accent);
+  border-color: var(--color-highlight);
+  background: var(--color-highlight-fill);
+  color: var(--color-highlight-ink);
 }
 .membership-filters button[aria-pressed="true"] {
   border-color: var(--color-accent);
