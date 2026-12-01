@@ -37,11 +37,17 @@
       photo.setAttribute('aria-label', `Збільшити фото: ${trainer.name}`);
       portrait.alt = trainer.name;
 
+      const bio = document.createElement('span');
+      bio.id = `trainer-preview-${trainer.id}`;
+      bio.className = 'trainer-photo-bio';
+      bio.textContent = trainer.shortBio ?? trainer.about;
+      photo.setAttribute('aria-describedby', bio.id);
+
       const zoom = document.createElement('span');
       zoom.className = 'trainer-photo-zoom';
       zoom.setAttribute('aria-hidden', 'true');
       zoom.textContent = '↗';
-      photo.append(portrait, zoom);
+      photo.append(portrait, bio, zoom);
       card.prepend(photo);
     }
 
