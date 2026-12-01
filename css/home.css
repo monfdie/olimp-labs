@@ -1,3 +1,80 @@
+.hero {
+  --color-background: #0d0f12;
+  --color-text: #f4f5f7;
+  --color-muted: #d3dce0;
+  --color-accent: #ccff00;
+  --color-accent-hover: #e0ff64;
+  --color-focus: #00f0ff;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(34rem, 44vw, 44rem);
+  background: #101923;
+  color: var(--color-text);
+}
+.hero-image,
+.hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 65%;
+  transition: filter var(--transition);
+}
+.hero::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgb(7 13 20 / 86%) 0%, rgb(7 13 20 / 68%) 32%, transparent 72%),
+    linear-gradient(0deg, rgb(7 13 20 / 35%), transparent 40%);
+}
+.hero-layout {
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+}
+.hero-copy {
+  max-width: 40rem;
+}
+.hero-primary {
+  --button-fill: var(--color-accent);
+  --button-text: var(--color-background);
+}
+.hero-primary:is(:hover, :focus-visible) {
+  --color-accent: var(--color-accent-hover);
+}
+.hero-secondary {
+  border: 1px solid rgb(244 245 247 / 45%);
+  background: rgb(13 15 18 / 38%);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+.hero-secondary:is(:hover, :focus-visible) {
+  border-color: var(--color-accent);
+  background: rgb(13 15 18 / 78%);
+  color: var(--color-accent);
+}
+.hero-tagline {
+  color: var(--color-muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+}
+@media (hover: hover) {
+  .hero:hover .hero-image {
+    filter: brightness(1.07);
+  }
+}
+@media (max-width: 639px) {
+  .hero-image {
+    object-position: 76% 65%;
+  }
+  .hero::before {
+    background: linear-gradient(180deg, rgb(7 13 20 / 82%), rgb(7 13 20 / 72%) 62%, rgb(7 13 20 / 54%));
+  }
+}
+
 .home-features {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -92,33 +169,60 @@
 }
 
 #hero-title {
-  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-size: clamp(3rem, 7.25vw, 6.5rem);
   line-height: 1.04;
+  min-block-size: 2lh;
 }
-:is(.home-feature, .home-visit-card, .home-final, .home-frame, .hero-image img, .feedback-form) {
-  transition: border-color var(--transition), box-shadow var(--transition);
+.hero-type-cursor {
+  display: inline-block;
+  width: 0;
+  height: 0.78em;
+  border-inline-start: 0.06em solid var(--color-accent);
+  vertical-align: -0.02em;
 }
-:is(.home-feature, .home-visit-card, .home-final, .feedback-form):focus-within {
+[data-trainer-list="preview"] .trainer-catalog-card {
+  display: flex;
+  flex-direction: column;
+}
+.trainer-photo-link {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  cursor: zoom-in;
+}
+.trainer-photo-link + .trainer-card-link {
+  height: auto;
+  flex: 1;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+.trainer-photo-zoom {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-button);
+  background: var(--color-background);
+  color: var(--color-accent);
+  font-size: 1.25rem;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+.trainer-photo-link:is(:hover, :focus-visible) .trainer-photo-zoom {
   border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-background);
 }
 @media (hover: hover) {
-  :is(.home-feature, .home-visit-card, .home-final, .home-frame, .feedback-form):hover,
-  .hero-image:hover img {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 1px var(--color-accent), 0 6px 22px color-mix(in srgb, var(--color-accent) 14%, transparent);
+  #main :is(h1, h2, h3, p, figcaption) {
+    transition: color var(--transition);
   }
-  :is(.hero-copy, .home-about, .home-final, #main) :is(h1, h2, h3, p, figcaption),
-  :is(.site-header, .site-footer) .logo {
-    transition: color var(--transition), filter var(--transition);
+  .logo {
+    transition: filter var(--transition);
   }
-  #main :is(h1, h2, h3, p, figcaption):hover,
-  .feedback-policy summary:hover {
+  #main :is(h1, h2, h3, p, figcaption):hover {
     color: var(--color-accent);
-  }
-  .logo:hover {
-    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-accent) 70%, transparent));
-  }
-  .feedback-form :is(input, select, textarea):hover {
-    border-color: var(--color-accent);
   }
 }

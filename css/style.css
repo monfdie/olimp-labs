@@ -142,7 +142,7 @@ h1 span,
 }
 .trainer-photo {
 
-  background-image: url("../assets/images/trainers-team.png");
+  background-image: url("../assets/images/trainers-team.webp");
   background-size: 300% auto;
   background-repeat: no-repeat;
   background-position-y: top;
@@ -207,7 +207,7 @@ textarea {
 /* Keep the resting border subtle and use the brand accent for interaction. */
 :is(.plan-card, .membership-card) {
   border: 1px solid var(--card-accent, var(--color-border));
-  box-shadow: inset 0 3px 0 var(--card-accent, transparent);
+  box-shadow: inset 0 3px 0 var(--card-accent, transparent), var(--card-hover-shadow, 0 0 transparent);
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 :is(.plan-card .eyebrow, .membership-duration) {
@@ -233,6 +233,7 @@ textarea {
   :is(.plan-card, .membership-card):hover {
     --card-accent: var(--color-accent);
     --card-button-text: var(--color-background);
+    --card-hover-shadow: var(--hover-shadow);
   }
   :is(.button, .about-button, .membership-buy, #mobile-menu > a, #menu-toggle):not(:disabled):hover {
     --button-fill: var(--color-accent);
@@ -249,6 +250,9 @@ textarea {
   color-scheme: dark;
   --feedback-error: #ff9090;
   --feedback-valid: #7dda9a;
+  --hover-surface: var(--color-surface-raised);
+  --hover-glow: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  --hover-shadow: 0 0 0 1px var(--color-accent), 0 6px 22px var(--hover-glow);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -269,6 +273,8 @@ textarea {
   --color-input: var(--color-input-border);
   --feedback-error: #a22827;
   --feedback-valid: #327343;
+  --hover-surface: #e9f2d7;
+  --hover-glow: rgb(94 133 21 / 32%);
 }
 [data-theme="light"] img[src$="/logo.svg"] {
   filter: brightness(0);
@@ -292,6 +298,7 @@ textarea {
   color: var(--color-accent);
 }
 .theme-switch:is(:hover, :focus-visible) {
+  background: var(--hover-surface);
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
@@ -300,4 +307,81 @@ textarea {
 }
 @media (max-width: 360px) {
   .header-inner { column-gap: 0.5rem; }
+}
+
+.back-to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 9;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  line-height: 1;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 22%);
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition);
+}
+.back-to-top > span {
+  transition: transform var(--transition);
+}
+.back-to-top:focus-visible {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+.membership-compare-link {
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  padding-inline: 0.625rem;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+.membership-compare-link:focus-visible {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+  color: var(--color-accent);
+}
+@media (hover: hover) {
+  .back-to-top:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
+  .membership-compare-link:hover {
+    border-color: var(--color-accent);
+    background: var(--hover-surface);
+    color: var(--color-accent);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .back-to-top:hover > span {
+    transform: translateY(-0.25rem);
+  }
+}
+
+:is(.home-feature, .home-visit-card, .home-final, .home-frame,
+    .about-card, .about-hero-visual img, .about-team img, .club-card,
+    .trainer-catalog-card, .trainer-detail, .feedback-form) {
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+:is(.home-feature, .home-visit-card, .home-final, .club-card,
+    .trainer-catalog-card, .trainer-detail, .feedback-form):focus-within {
+  border-color: var(--color-accent);
+}
+@media (hover: hover) {
+  :is(.home-feature, .home-visit-card, .home-final, .home-frame,
+      .about-card, .club-card, .trainer-catalog-card, .trainer-detail, .feedback-form):hover,
+  :is(.about-hero-visual, .about-team):hover img {
+    border-color: var(--color-accent);
+    box-shadow: var(--hover-shadow);
+  }
+  .logo:hover {
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-accent) 70%, transparent));
+  }
 }

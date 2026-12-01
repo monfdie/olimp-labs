@@ -3,11 +3,6 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-background);
-  transition: border-color var(--transition);
-}
-.trainer-catalog-card:hover,
-.trainer-catalog-card:focus-within {
-  border-color: var(--color-accent);
 }
 .trainer-card-link {
   display: flex;

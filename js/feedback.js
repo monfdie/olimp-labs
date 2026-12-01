@@ -73,3 +73,7 @@ dialog.addEventListener('close', () => submitButton.focus());
 // Enable the form after the handler that prevents network submission is ready.
 fields.disabled = false;
 document.querySelector('#feedback-unavailable').hidden = true;
+
+if (form.hasAttribute('data-scroll-on-load') && !window.location.hash && window.scrollY === 0) {
+  form.scrollIntoView({ behavior: 'instant' });
+}

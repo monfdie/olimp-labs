@@ -38,13 +38,6 @@
   margin-top: 1.25rem;
   font-size: 0.875rem;
 }
-.about-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: 2rem;
-}
 .about-button {
   display: inline-flex;
   min-height: 3.5rem;
@@ -72,7 +65,6 @@
   object-fit: cover;
   object-position: 62% center;
 }
-.about-hero-visual figcaption,
 .about-team figcaption {
   display: flex;
   justify-content: space-between;
@@ -183,6 +175,12 @@
   align-items: flex-start;
   padding-top: 1.5rem;
   border-top: 1px solid var(--color-border);
+  transition: border-color var(--transition);
+}
+@media (hover: hover) {
+  .about-format:hover {
+    border-color: var(--color-accent);
+  }
 }
 .about-format-symbol {
   margin-bottom: 1.5rem;
@@ -256,11 +254,6 @@
   .about-story-grid {
     gap: 2rem;
   }
-  .about-actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
 }
 @media (max-width: 767px) {
   .about-breadcrumb {
@@ -320,8 +313,5 @@
   }
   .about-hero-visual img {
     height: 17rem;
-  }
-  .about-hero-visual figcaption {
-    font-size: 0.5rem;
   }
 }

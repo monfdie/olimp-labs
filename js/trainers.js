@@ -1,6 +1,7 @@
 (() => {
   const grid = document.querySelector('[data-trainer-list]');
   const profile = document.querySelector('#trainer-profile');
+  const preview = grid?.dataset.trainerList === 'preview';
 
   const format = trainer => trainer.group ? 'Групові заняття' : 'Персональні тренування';
 
@@ -20,17 +21,35 @@
         </div>
       </a>`;
     const link = card.querySelector('a');
-    card.querySelector('img').src = trainer.photo;
+    const portrait = card.querySelector('img');
+    portrait.src = trainer.photo;
     link.href = `trainer.html?id=${encodeURIComponent(trainer.id)}`;
     card.querySelector('.trainer-card-format').textContent = format(trainer);
     card.querySelector('h3').textContent = trainer.name;
     card.querySelector('.trainer-card-location').textContent = `${club.city} · ${club.name}`;
     card.querySelector('.trainer-card-specialty').textContent = trainer.specialties.slice(0, 2).join(' · ');
+    if (preview) {
+      const photo = document.createElement('a');
+      photo.className = 'trainer-photo-link';
+      photo.href = trainer.photo;
+      photo.dataset.fancybox = 'olimp-trainers';
+      photo.dataset.caption = trainer.name;
+      photo.setAttribute('aria-label', `Збільшити фото: ${trainer.name}`);
+      portrait.alt = trainer.name;
+
+      const zoom = document.createElement('span');
+      zoom.className = 'trainer-photo-zoom';
+      zoom.setAttribute('aria-hidden', 'true');
+      zoom.textContent = '↗';
+      photo.append(portrait, zoom);
+      card.prepend(photo);
+    }
+
     return card;
   }
 
   if (grid) {
-    const entries = grid.dataset.trainerList === 'preview' ? trainers.slice(0, 3) : trainers;
+    const entries = preview ? trainers.slice(0, 3) : trainers;
     grid.replaceChildren(...entries.map(createCard));
   }
 

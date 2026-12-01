@@ -106,6 +106,18 @@
 }
 .membership-table tbody tr {
   border-top: 1px solid var(--color-border);
+  transition: background-color var(--transition);
+}
+.membership-table tbody th {
+  transition: color var(--transition);
+}
+@media (hover: hover) {
+  .membership-table tbody tr:hover {
+    background-color: var(--hover-surface);
+  }
+  .membership-table tbody tr:hover th {
+    color: var(--color-accent);
+  }
 }
 .membership-table td {
   color: var(--color-muted);
@@ -169,6 +181,61 @@ html:has(.purchase-dialog[open]) {
 }
 .purchase-confirmation p {
   margin-block: 0.75rem 1.25rem;
+}
+#bmi-calculator {
+  --bmi-error-color: #fca5a5;
+}
+html[data-theme="light"] #bmi-calculator {
+  --bmi-error-color: #b91c1c;
+}
+.bmi-fields {
+  display: grid;
+  gap: 1.25rem;
+}
+.bmi-fields label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.bmi-fields input {
+  background: var(--color-background);
+  font-size: 1rem;
+}
+.bmi-fields input[aria-invalid="true"] {
+  border-color: var(--bmi-error-color);
+}
+.bmi-error,
+.bmi-hint {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+}
+.bmi-error {
+  color: var(--bmi-error-color);
+}
+.bmi-results {
+  align-self: start;
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-background);
+}
+.bmi-results dl {
+  margin: 0;
+}
+.bmi-results dl > div + div {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+.bmi-results dt {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+.bmi-results dd {
+  margin: 0.25rem 0 0;
+  color: var(--color-accent);
+  font: 800 clamp(2.5rem, 6vw, 4rem) / 1 var(--font-heading);
+  font-variant-numeric: tabular-nums;
 }
 @media (max-width: 480px) {
   .purchase-fields {
