@@ -97,15 +97,13 @@
 }
 .home-feature p,
 .home-about p,
-.home-visit-card p,
 .home-final p {
   color: var(--color-muted);
 }
 .home-feature .text-link {
   margin-top: auto;
 }
-.home-about,
-.home-visit-grid {
+.home-about {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   align-items: center;
@@ -126,26 +124,6 @@
 .home-video {
   aspect-ratio: 16 / 9;
 }
-.home-visit-grid {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-.home-visit-card {
-  min-width: 0;
-  padding: clamp(1rem, 2.5vw, 1.5rem);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-background);
-}
-.home-visit-card p {
-  margin-block: 0.75rem 1rem;
-}
-.home-map,
-.home-weather {
-  height: 29rem;
-}
 .home-final {
   display: flex;
   flex-wrap: wrap;
@@ -162,8 +140,7 @@
 }
 @media (max-width: 767px) {
   .home-features,
-  .home-about,
-  .home-visit-grid {
+  .home-about {
     grid-template-columns: 1fr;
   }
 }

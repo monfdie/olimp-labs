@@ -1,8 +1,3 @@
-const featuredClub = clubs.premium;
-const featuredMap = document.querySelector('#home-map');
-document.querySelector('#home-map-address').textContent = `${featuredClub.city}, ${featuredClub.address}`;
-featuredMap.src = `https://www.google.com/maps/embed?pb=${featuredClub.map}`;
-
 const heroTitle = document.querySelector('#hero-title');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const walker = document.createTreeWalker(heroTitle, NodeFilter.SHOW_TEXT);

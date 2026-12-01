@@ -365,17 +365,17 @@ textarea {
   }
 }
 
-:is(.home-feature, .home-visit-card, .home-final, .home-frame,
+:is(.home-feature, .home-final, .home-frame,
     .about-card, .about-hero-visual img, .about-team img, .club-card,
     .trainer-catalog-card, .trainer-detail, .feedback-form) {
   transition: border-color var(--transition), box-shadow var(--transition);
 }
-:is(.home-feature, .home-visit-card, .home-final, .club-card,
+:is(.home-feature, .home-final, .club-card,
     .trainer-catalog-card, .trainer-detail, .feedback-form):focus-within {
   border-color: var(--color-accent);
 }
 @media (hover: hover) {
-  :is(.home-feature, .home-visit-card, .home-final, .home-frame,
+  :is(.home-feature, .home-final, .home-frame,
       .about-card, .club-card, .trainer-catalog-card, .trainer-detail, .feedback-form):hover,
   :is(.about-hero-visual, .about-team):hover img {
     border-color: var(--color-accent);
