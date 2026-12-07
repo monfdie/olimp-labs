@@ -35,6 +35,12 @@ jobs:
           test -s assets/images/hero-1344.webp
           mkdir -p "$RUNNER_TEMP/olimp"
           cp -r -- *.html assets css js "$RUNNER_TEMP/olimp/"
+      - name: Enable contact form detection
+        id: contact
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: node .github/scripts/netlify-contact.mjs prepare
       - name: Publish on Netlify
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
@@ -44,3 +50,9 @@ jobs:
           : "${NETLIFY_AUTH_TOKEN:?Set the NETLIFY_AUTH_TOKEN Actions secret}"
           : "${NETLIFY_SITE_ID:?Set the NETLIFY_SITE_ID Actions secret}"
           npx --yes netlify-cli@27.22.0 deploy --prod --no-build --dir "$RUNNER_TEMP/olimp"
+      - name: Verify Netlify contact form
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          TEST_NEW_CONTACT_FORM: ${{ steps.contact.outputs.test_new_form }}
+        run: node .github/scripts/netlify-contact.mjs verify

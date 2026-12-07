@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [{ "source": "/api/contact", "destination": "https://olimp-gveb.netlify.app/" }],
+  "headers": [{
+    "source": "/api/contact",
+    "headers": [
+      { "key": "Access-Control-Allow-Origin", "value": "https://monfdie.github.io" },
+      { "key": "Cache-Control", "value": "no-store" }
+    ]
+  }]
+}

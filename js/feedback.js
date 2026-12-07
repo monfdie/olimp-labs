@@ -5,6 +5,7 @@ const form = document.querySelector('#feedback-form');
 const fields = form.querySelector('fieldset');
 const submitButton = form.querySelector('button[type="submit"]');
 const dialog = document.querySelector('#feedback-dialog');
+const status = document.querySelector('#feedback-status');
 const reviewed = new Set();
 
 const rules = {
@@ -45,9 +46,20 @@ for (const field of requiredFields) {
   });
 }
 
-form.addEventListener('submit', event => {
+function submissionEndpoint() {
+  switch (window.location.hostname) {
+    case 'olimp-gveb.netlify.app':
+      return '/';
+    case 'monfdie.github.io':
+      return 'https://olimp-labs.vercel.app/api/contact';
+    default:
+      return '/api/contact';
+  }
+}
+
+form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (dialog.open) return;
+  if (fields.disabled || dialog.open) return;
 
   const invalidFields = requiredFields.filter(field => !validateField(field));
   if (invalidFields.length > 0) {
@@ -55,7 +67,30 @@ form.addEventListener('submit', event => {
     return;
   }
 
-  dialog.showModal();
+  const data = new URLSearchParams(new FormData(form));
+  data.set('form-name', 'olimp-contact');
+  for (const name of ['name', 'email', 'phone']) {
+    data.set(name, data.get(name).trim());
+  }
+
+  fields.disabled = true;
+  status.textContent = 'Надсилаємо заявку…';
+  try {
+    const response = await fetch(submissionEndpoint(), {
+      method: 'POST',
+      body: data,
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!response.ok) throw new Error(`Contact submission failed: ${response.status}`);
+  } catch {
+    status.textContent = 'Не вдалося підтвердити надсилання. Спробуйте ще раз.';
+    return;
+  } finally {
+    fields.disabled = false;
+    submitButton.focus();
+  }
+
+  status.textContent = '';
   form.reset();
   reviewed.clear();
   for (const field of requiredFields) {
@@ -63,6 +98,7 @@ form.addEventListener('submit', event => {
     field.removeAttribute('aria-invalid');
     showFieldError(field, false);
   }
+  dialog.showModal();
 });
 
 dialog.addEventListener('click', event => {
@@ -70,7 +106,7 @@ dialog.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => submitButton.focus());
 
-// Enable the form after the handler that prevents network submission is ready.
+// Enable the form after the validation and submission handlers are ready.
 fields.disabled = false;
 document.querySelector('#feedback-unavailable').hidden = true;
 
