@@ -57,7 +57,7 @@
 <section class="move-intro" aria-labelledby="move-title">
   <div>
     <h1 id="move-title">Рухайся</h1>
-    <p>Знайди час для руху у своєму тижні. Обери активність і склади план тренувань під свій розклад.</p>
+    <p>Обери зручні дні, підбери вправи для кожного заняття і склади власний тижневий план.</p>
   </div>
   <div class="move-photo">
     <img src="assets/images/move-640.webp" srcset="assets/images/move-640.webp 640w, assets/images/move-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 40px), 50vw" width="1200" height="600" alt="Спортсмен готується до вправ із гантелями в залі" fetchpriority="high">
@@ -69,28 +69,64 @@
   <button class="move-reset" type="button" id="plan-retry" hidden>Спробувати ще раз</button>
   <div class="move-layout" id="move-planner" hidden>
     <div class="move-settings">
-      <h3>Налаштування</h3>
-      <label for="level">Рівень підготовки</label>
-      <select id="level" aria-describedby="level-help"></select>
-      <p id="level-help">Зміна рівня пропонує новий набір днів.</p>
-      <label for="duration">Час на одне заняття</label>
-      <select id="duration"></select>
-      <label for="activity">Вид активності</label>
-      <select id="activity"></select>
+      <h3>Мій тиждень</h3>
+      <label class="move-field" for="level">
+        <span>Рівень підготовки</span>
+        <select id="level" aria-describedby="level-help"></select>
+      </label>
+      <p id="level-help">Рівень визначає кількість вправ у прикладі.</p>
+
+      <fieldset class="move-schedule">
+        <legend>Дні тренувань</legend>
+        <div class="move-days" id="week-days"></div>
+      </fieldset>
+      <button class="move-reset" id="reset-days" type="button">Рекомендовані дні</button>
+
       <dl class="move-totals">
         <div><dt>Занять за тиждень</dt><dd id="plan-count"></dd></div>
         <div><dt>Загалом хвилин</dt><dd id="plan-minutes"></dd></div>
       </dl>
       <p class="move-status" id="plan-total" role="status"></p>
     </div>
+
     <div class="move-week">
-      <div class="move-week-header">
-        <h3 id="week-title">Мій тиждень</h3>
-        <button class="move-reset" id="reset-days" type="button">Відновити дні</button>
-      </div>
-      <p id="week-help">Познач дні, коли тобі зручно тренуватися.</p>
-      <ul id="week-days" aria-labelledby="week-title" aria-describedby="week-help"></ul>
+      <h3>Налаштуй заняття</h3>
+      <div class="move-days" id="workout-days" role="group" aria-label="Заплановані дні"></div>
       <p class="move-empty" id="plan-empty" hidden>Обери хоча б один день, щоб додати заняття.</p>
+      <section id="workout-editor" aria-labelledby="workout-title" hidden>
+        <h4 id="workout-title"></h4>
+        <div class="move-options">
+          <label class="move-field" for="activity">
+            <span>Тип заняття</span>
+            <select id="activity"></select>
+          </label>
+          <label class="move-field" for="duration">
+            <span>Тривалість</span>
+            <select id="duration"></select>
+          </label>
+        </div>
+
+        <div class="move-exercises">
+          <div class="move-exercise-heading">
+            <h5>Вправи</h5>
+            <button class="move-reset move-example" id="workout-example" type="button">Заповнити прикладом</button>
+          </div>
+          <label class="move-field" for="equipment">
+            <span>Обладнання</span>
+            <select id="equipment"><option value="">Будь-яке</option></select>
+          </label>
+          <div class="move-add-row">
+            <label class="move-field" for="exercise-option">
+              <span>Вправа з каталогу</span>
+              <select id="exercise-option"></select>
+            </label>
+            <button class="move-reset" id="exercise-add" type="button" disabled>Додати</button>
+          </div>
+          <p id="exercises-empty">Додай вправи зі списку або заповни заняття прикладом.</p>
+          <ul id="workout-exercises" aria-label="Вправи заняття"></ul>
+          <p class="move-status" id="exercise-status" role="status"></p>
+        </div>
+      </section>
     </div>
   </div>
   <noscript><p>Увімкни JavaScript, щоб скласти план.</p></noscript>
