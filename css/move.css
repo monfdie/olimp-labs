@@ -59,6 +59,10 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
 }
 
+.move [aria-labelledby="plan-title"]:has(#move-planner[hidden]):has(#plan-retry[hidden]) {
+  min-height: 36rem;
+}
+
 .move-layout[hidden] {
   display: none;
 }

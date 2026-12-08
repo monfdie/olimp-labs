@@ -8,6 +8,9 @@ for (const profile of ['mobile', 'desktop']) {
     Object.entries(report.categories).map(([name, category]) => [name, Math.round(category.score * 100)]),
   );
   console.log('Lighthouse', profile, JSON.stringify(scores));
+  const network = report.audits['network-requests']?.details?.items ?? [];
+  const analytics = network.find(item => item.url.endsWith('/.netlify/functions/site-analytics'));
+  console.log('Analytics pageview', profile, analytics?.statusCode ?? 'no request recorded');
   for (const [category, details] of Object.entries(report.categories)) {
     if (scores[category] === 100) continue;
     const findings = details.auditRefs
