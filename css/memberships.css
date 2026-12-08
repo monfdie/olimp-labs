@@ -82,10 +82,6 @@
   min-height: 2.75rem;
   color: var(--color-accent);
 }
-.purchase-note {
-  color: var(--color-muted);
-  font-size: 0.875rem;
-}
 .membership-table-wrap {
   margin-top: 2rem;
   overflow-x: auto;
@@ -165,10 +161,8 @@ html:has(.purchase-dialog[open]) {
 .purchase-price {
   color: var(--color-accent);
 }
-.purchase-note {
-  margin-block: 0.75rem 1.5rem;
-}
 .purchase-fields {
+  margin-top: 1rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
@@ -241,9 +235,6 @@ html[data-theme="light"] #bmi-calculator {
   .purchase-fields {
     grid-template-columns: 1fr;
     gap: 0.75rem;
-  }
-  .purchase-note {
-    margin-bottom: 1rem;
   }
   .purchase-fields input {
     min-height: 2.75rem;
