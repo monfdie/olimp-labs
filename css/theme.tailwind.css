@@ -1,6 +1,8 @@
 @source inline("dark:olimp-palette");
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-@tailwind utilities;
+@layer utilities {
+  @tailwind utilities source(none);
+}
 
 @utility olimp-palette {
   color-scheme: dark;

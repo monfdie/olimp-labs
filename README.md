@@ -12,7 +12,7 @@
 
 ## Публікація
 
-Готовий CSS Tailwind входить до репозиторію. GitHub Actions запускає тести, збирає варіант `dark:` з `css/theme.tailwind.css` для Netlify, публікує сайт і зберігає аудити Lighthouse у розділі Artifacts.
+Усі хостинги використовують готові стилі Tailwind із репозиторію. GitHub Actions запускає тести, перевіряє окрему збірку палітри `dark:` з `css/theme.tailwind.css`, публікує сайт і зберігає аудити Lighthouse у розділі Artifacts.
 
 - GitHub Pages — публікація з кореня гілки `main`.
 - Netlify — публікація через GitHub Actions разом із серверною функцією аналітики.

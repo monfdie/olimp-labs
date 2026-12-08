@@ -37,7 +37,11 @@ jobs:
           test -s assets/images/hero-1344.webp
           mkdir -p "$RUNNER_TEMP/olimp"
           cp -r -- *.html assets css js data "$RUNNER_TEMP/olimp/"
-          npx --yes --package=@tailwindcss/cli@4.3.0 tailwindcss -i css/theme.tailwind.css -o "$RUNNER_TEMP/olimp/css/theme-dark.css" --minify
+          # Publish the same committed stylesheet as Vercel and GitHub Pages.
+          palette="$RUNNER_TEMP/olimp-theme.css"
+          npx --yes --package=@tailwindcss/cli@4.3.0 tailwindcss -i css/theme.tailwind.css -o "$palette" --minify
+          grep -Fq '.dark\:olimp-palette:where(' "$palette"
+          test "$(tr -cd '{' < "$palette" | wc -c)" -eq 2
           test -s "$RUNNER_TEMP/olimp/css/theme-dark.css"
       - name: Install analytics function dependencies
         run: npm install --prefix netlify/functions --package-lock=false --omit=dev
@@ -56,6 +60,13 @@ jobs:
           : "${NETLIFY_AUTH_TOKEN:?Set the NETLIFY_AUTH_TOKEN Actions secret}"
           : "${NETLIFY_SITE_ID:?Set the NETLIFY_SITE_ID Actions secret}"
           npx --yes netlify-cli@27.22.0 deploy --prod --no-build --dir "$RUNNER_TEMP/olimp" --functions netlify/functions
+      - name: Verify the published theme stylesheet
+        shell: bash
+        run: |
+          deployed_theme="$RUNNER_TEMP/olimp-published-theme.css"
+          revision_url="https://olimp-gveb.netlify.app/css/theme-dark.css?revision=$GITHUB_SHA"
+          curl -fsSL --retry 3 --max-time 15 "$revision_url" --output "$deployed_theme"
+          cmp "$RUNNER_TEMP/olimp/css/theme-dark.css" "$deployed_theme"
       - name: Verify Netlify contact form
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
