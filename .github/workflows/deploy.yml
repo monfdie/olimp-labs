@@ -23,10 +23,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Test weekly planner
+        run: node --test tests/*.test.mjs
       - name: Check JavaScript and stage the static site
         shell: bash
         run: |
-          for script in js/*.js; do
+          for script in js/*.js js/*.mjs netlify/functions/*.mjs; do
             node --check "$script"
           done
           test -s index.html
@@ -34,7 +36,11 @@ jobs:
           test -s js/widget.js
           test -s assets/images/hero-1344.webp
           mkdir -p "$RUNNER_TEMP/olimp"
-          cp -r -- *.html assets css js "$RUNNER_TEMP/olimp/"
+          cp -r -- *.html assets css js data "$RUNNER_TEMP/olimp/"
+          npx --yes --package=@tailwindcss/cli@4.3.0 tailwindcss -i css/theme.tailwind.css -o "$RUNNER_TEMP/olimp/css/theme-dark.css" --minify
+          test -s "$RUNNER_TEMP/olimp/css/theme-dark.css"
+      - name: Install analytics function dependencies
+        run: npm install --prefix netlify/functions --package-lock=false --omit=dev
       - name: Enable contact form detection
         id: contact
         env:
@@ -49,10 +55,51 @@ jobs:
         run: |
           : "${NETLIFY_AUTH_TOKEN:?Set the NETLIFY_AUTH_TOKEN Actions secret}"
           : "${NETLIFY_SITE_ID:?Set the NETLIFY_SITE_ID Actions secret}"
-          npx --yes netlify-cli@27.22.0 deploy --prod --no-build --dir "$RUNNER_TEMP/olimp"
+          npx --yes netlify-cli@27.22.0 deploy --prod --no-build --dir "$RUNNER_TEMP/olimp" --functions netlify/functions
       - name: Verify Netlify contact form
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           TEST_NEW_CONTACT_FORM: ${{ steps.contact.outputs.test_new_form }}
         run: node .github/scripts/netlify-contact.mjs verify
+      - name: Verify analytics endpoint
+        shell: bash
+        run: |
+          code=$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' \
+            -H 'Origin: https://olimp-labs.vercel.app' \
+            'https://olimp-gveb.netlify.app/.netlify/functions/site-analytics')
+          test "$code" = 405
+          echo 'Analytics endpoint is deployed and accepts POST requests.'
+      - name: Audit the published planner on mobile and desktop
+        shell: bash
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          mkdir -p "$RUNNER_TEMP/olimp-lighthouse"
+          url="https://olimp-labs.vercel.app/move.html"
+          for attempt in {1..12}; do
+            if html=$(curl -fsS --max-time 15 "$url") && [[ "$html" == *'move-1200.webp'* ]]; then
+              break
+            fi
+            if [ "$attempt" -eq 12 ]; then
+              echo 'The updated planner is unavailable on Vercel.'
+              exit 1
+            fi
+            sleep 5
+          done
+          for profile in mobile desktop; do
+            preset=()
+            if [ "$profile" = desktop ]; then preset=(--preset=desktop); fi
+            npx --yes lighthouse@12.8.2 "$url" "${preset[@]}" --quiet \
+              --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=html --output=json --output-path="$RUNNER_TEMP/olimp-lighthouse/move-$profile"
+          done
+          node .github/scripts/lighthouse-summary.mjs "$RUNNER_TEMP/olimp-lighthouse"
+      - name: Save Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: olimp-lighthouse
+          path: ${{ runner.temp }}/olimp-lighthouse/
+          if-no-files-found: ignore

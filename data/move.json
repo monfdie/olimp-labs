@@ -1,0 +1,16 @@
+{
+  "weekdays": ["Понеділок", "Вівторок", "Середа", "Четвер", "П’ятниця", "Субота", "Неділя"],
+  "levels": [
+    { "id": "beginner", "label": "Початковий", "days": [0, 3] },
+    { "id": "regular", "label": "Середній", "days": [0, 2, 4] },
+    { "id": "advanced", "label": "Досвідчений", "days": [0, 2, 4, 6] }
+  ],
+  "durations": [10, 15, 30, 45, 60],
+  "activities": [
+    { "id": "walking", "label": "Ходьба" },
+    { "id": "strength", "label": "Силове тренування" },
+    { "id": "cycling", "label": "Велотренування" },
+    { "id": "yoga", "label": "Йога" }
+  ],
+  "defaults": { "level": "beginner", "duration": 30, "activity": "walking" }
+}

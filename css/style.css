@@ -1,17 +1,27 @@
 @layer base {
 /* Olimp Lab 6: brand typography, triptych crop, form controls and complex selectors. */
 :root {
-
-  --color-background: #0d0f12;
-  --color-surface: #16191e;
-  --color-surface-raised: #1e2229;
-  --color-text: #f4f5f7;
-  --color-muted: #a1a8b4;
-  --color-accent: #ccff00;
-  --color-accent-hover: #dcff52;
-  --color-focus: #00f0ff;
-  --color-border: #343a44;
-  --color-input-border: #707986;
+  color-scheme: light;
+  --color-background: #f8faf5;
+  --color-surface: #fff;
+  --color-surface-raised: #eaf0e4;
+  --color-text: #172016;
+  --color-muted: #505d4f;
+  --color-accent: #496400;
+  --color-accent-hover: #395000;
+  --color-focus: #006e78;
+  --color-border: #cad3c4;
+  --color-input-border: #788474;
+  --color-ink: var(--color-background);
+  --color-paper: var(--color-text);
+  --color-raised: var(--color-surface-raised);
+  --color-line: var(--color-border);
+  --color-input: var(--color-input-border);
+  --feedback-error: #a22827;
+  --feedback-valid: #327343;
+  --hover-surface: #e9f2d7;
+  --hover-glow: rgb(94 133 21 / 32%);
+  --hover-shadow: 0 0 0 1px var(--color-accent), 0 6px 22px var(--hover-glow);
 
   --font-body: "Inter", system-ui, sans-serif;
   --font-heading: "Source Sans 3", system-ui, sans-serif;
@@ -246,36 +256,6 @@ textarea {
   }
 }
 
-:root {
-  color-scheme: dark;
-  --feedback-error: #ff9090;
-  --feedback-valid: #7dda9a;
-  --hover-surface: var(--color-surface-raised);
-  --hover-glow: color-mix(in srgb, var(--color-accent) 14%, transparent);
-  --hover-shadow: 0 0 0 1px var(--color-accent), 0 6px 22px var(--hover-glow);
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --color-background: #f8faf5;
-  --color-surface: #fff;
-  --color-surface-raised: #eaf0e4;
-  --color-text: #172016;
-  --color-muted: #505d4f;
-  --color-accent: #496400;
-  --color-accent-hover: #395000;
-  --color-focus: #006e78;
-  --color-border: #cad3c4;
-  --color-input-border: #788474;
-  --color-ink: var(--color-background);
-  --color-paper: var(--color-text);
-  --color-raised: var(--color-surface-raised);
-  --color-line: var(--color-border);
-  --color-input: var(--color-input-border);
-  --feedback-error: #a22827;
-  --feedback-valid: #327343;
-  --hover-surface: #e9f2d7;
-  --hover-glow: rgb(94 133 21 / 32%);
-}
 [data-theme="light"] img[src$="/logo.svg"] {
   filter: brightness(0);
 }

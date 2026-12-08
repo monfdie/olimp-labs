@@ -1,24 +1,39 @@
 <!DOCTYPE html>
 
-<html lang="uk">
+<html lang="uk" data-theme="dark" class="dark:olimp-palette">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Склади тижневий план тренувань за своїм рівнем, часом і видом активності." name="description"/>
-<meta property="og:title" content="Рухайся — тижневий план тренувань | Olimp"/>
-<meta property="og:description" content="Обери активність і склади тижневий план тренувань у своєму темпі."/>
-<meta property="og:type" content="website"/>
 <meta content="#0d0f12" name="theme-color"/>
 <script src="js/theme.js"></script>
 <title>Рухайся — тижневий план тренувань | Olimp</title>
+<link rel="canonical" href="https://olimp-labs.vercel.app/move.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="uk_UA"/>
+<meta property="og:site_name" content="Olimp"/>
+<meta property="og:title" content="Рухайся — тижневий план тренувань | Olimp"/>
+<meta property="og:description" content="Склади тижневий план тренувань за своїм рівнем, часом і видом активності."/>
+<meta property="og:url" content="https://olimp-labs.vercel.app/move.html"/>
+<meta property="og:image" content="https://olimp-labs.vercel.app/assets/images/olimp-social.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Тренувальний зал Olimp із гантелями та лавою"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Рухайся — тижневий план тренувань | Olimp"/>
+<meta name="twitter:description" content="Склади тижневий план тренувань за своїм рівнем, часом і видом активності."/>
+<meta name="twitter:image" content="https://olimp-labs.vercel.app/assets/images/olimp-social.jpg"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Sans+3:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Sans+3:wght@600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Sans+3:wght@600;700;800&amp;display=swap" rel="stylesheet"/></noscript>
 <link href="assets/images/logo.svg" rel="icon" type="image/svg+xml"/>
 <link href="css/icons.css" rel="stylesheet"/>
-<link href="css/tailwind.css" rel="stylesheet"/><link href="css/style.css" rel="stylesheet"/>
+<link href="css/tailwind.css" rel="stylesheet"/><link href="css/style.css" rel="stylesheet"/><link href="css/theme-dark.css" rel="stylesheet"/>
 <link href="css/move.css" rel="stylesheet"/>
-<script defer="" src="js/menu.js"></script><script defer src="js/move.js"></script></head>
+<script defer="" src="js/menu.js"></script><script type="module" src="js/move.js"></script><script defer src="js/analytics.js"></script>
+</head>
 <body id="top">
 <a class="skip-link" href="#main">Перейти до вмісту</a>
 <header class="site-header border-b border-line">
@@ -44,35 +59,24 @@
     <h1 id="move-title">Рухайся</h1>
     <p>Знайди час для руху у своєму тижні. Обери активність і склади план тренувань під свій розклад.</p>
   </div>
-  <div class="move-photo"><!-- Місце для фото --></div>
+  <div class="move-photo">
+    <img src="assets/images/move-640.webp" srcset="assets/images/move-640.webp 640w, assets/images/move-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 40px), 50vw" width="1200" height="600" alt="Спортсмен готується до вправ із гантелями в залі" fetchpriority="high">
+  </div>
 </section>
 <section aria-labelledby="plan-title">
   <h2 id="plan-title">Конструктор тижневого плану</h2>
+  <p id="plan-loading" role="status"></p>
+  <button class="move-reset" type="button" id="plan-retry" hidden>Спробувати ще раз</button>
   <div class="move-layout" id="move-planner" hidden>
     <div class="move-settings">
       <h3>Налаштування</h3>
       <label for="level">Рівень підготовки</label>
-      <select id="level" aria-describedby="level-help">
-        <option value="beginner">Початковий</option>
-        <option value="regular">Середній</option>
-        <option value="advanced">Досвідчений</option>
-      </select>
+      <select id="level" aria-describedby="level-help"></select>
       <p id="level-help">Зміна рівня пропонує новий набір днів.</p>
       <label for="duration">Час на одне заняття</label>
-      <select id="duration">
-        <option value="10">10 хв</option>
-        <option value="15">15 хв</option>
-        <option value="30" selected>30 хв</option>
-        <option value="45">45 хв</option>
-        <option value="60">60 хв</option>
-      </select>
+      <select id="duration"></select>
       <label for="activity">Вид активності</label>
-      <select id="activity">
-        <option value="walking">Ходьба</option>
-        <option value="strength">Силове тренування</option>
-        <option value="cycling">Велотренування</option>
-        <option value="yoga">Йога</option>
-      </select>
+      <select id="activity"></select>
       <dl class="move-totals">
         <div><dt>Занять за тиждень</dt><dd id="plan-count"></dd></div>
         <div><dt>Загалом хвилин</dt><dd id="plan-minutes"></dd></div>
