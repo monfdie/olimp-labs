@@ -1,6 +1,6 @@
 export const trainingFormats = {
-  fullbody: { label: 'Фулбоді', minDays: 1, maxDays: 7 },
-  split: { label: 'Спліт', minDays: 3, maxDays: 7 },
+  fullbody: { label: 'Новачок (фулл)', minDays: 1, maxDays: 7 },
+  split: { label: 'Досвідчений (спліт)', minDays: 3, maxDays: 7 },
 };
 
 const splitOrder = [['chest', 'triceps'], ['back', 'biceps'], ['legs', 'shoulders']];

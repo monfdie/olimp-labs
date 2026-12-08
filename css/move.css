@@ -109,7 +109,6 @@
 }
 
 #format-help,
-.move-source,
 .move-habits p {
   margin-top: .75rem;
   color: var(--color-muted);
@@ -152,8 +151,7 @@
   font-weight: 700;
 }
 
-.move-workout a,
-.move-source a {
+.move-workout a {
   color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: .15em;
