@@ -1,240 +1,102 @@
-import { loadCatalog, restorePlan, matchingExercises, exampleExercises, summarizePlan } from './move-plan.mjs';
+import { buildPlan, loadCatalog, trainingFormats, validSelection } from './move-plan.mjs';
 
 const planner = document.querySelector('#move-planner');
-const loadMessage = document.querySelector('#plan-loading');
+const loading = document.querySelector('#plan-loading');
 const retry = document.querySelector('#plan-retry');
-const storageKey = 'olimp-weekly-plan';
+const storageKey = 'olimp-generated-workout';
 
 function initialize(catalog) {
-  const level = planner.querySelector('#level');
-  const activity = planner.querySelector('#activity');
-  const duration = planner.querySelector('#duration');
-  const equipment = planner.querySelector('#equipment');
-  const choices = planner.querySelector('#week-days');
-  const dayLinks = planner.querySelector('#workout-days');
-  const dayTitle = planner.querySelector('#workout-title');
-  const editor = planner.querySelector('#workout-editor');
-  const emptyPlan = planner.querySelector('#plan-empty');
-  const example = planner.querySelector('#workout-example');
-  const exerciseSelect = planner.querySelector('#exercise-option');
-  const add = planner.querySelector('#exercise-add');
-  const exerciseList = planner.querySelector('#workout-exercises');
-  const emptyExercises = planner.querySelector('#exercises-empty');
-  const exerciseStatus = planner.querySelector('#exercise-status');
-  const totalCount = planner.querySelector('#plan-count');
-  const totalMinutes = planner.querySelector('#plan-minutes');
-  const summary = planner.querySelector('#plan-total');
-  const activityNames = new Map(catalog.activities.map(item => [item.id, item.label]));
-  const exerciseNames = new Map(catalog.exercises.map(item => [item.id, item.label]));
+  const form = planner.querySelector('#workout-generator');
+  const mode = form.elements.mode;
+  const count = form.elements.days;
+  const help = planner.querySelector('#format-help');
+  const results = planner.querySelector('#workout-results');
+  const title = planner.querySelector('#workout-results-title');
+  const schedule = planner.querySelector('#workout-days');
+  const status = planner.querySelector('#plan-status');
 
-  for (const item of catalog.levels) level.add(new Option(item.label, item.id));
-  for (const item of catalog.activities) activity.add(new Option(item.label, item.id));
-  for (const value of catalog.durations) duration.add(new Option(`${value} хв`, value));
-  for (const item of catalog.equipment) equipment.add(new Option(item.label, item.id));
+  function updateOptions(preferredDays) {
+    const { minDays, maxDays } = trainingFormats[mode.value];
+    const options = Array.from({ length: maxDays - minDays + 1 }, (_, index) => {
+      const days = minDays + index;
+      return new Option(String(days), String(days));
+    });
+    count.replaceChildren(...options);
+    count.value = String(Math.min(maxDays, Math.max(minDays, preferredDays)));
+    help.textContent = mode.value === 'split'
+      ? 'Груди й трицепс, спина й біцепс, ноги й плечі. Після третього дня цикл повторюється.'
+      : 'По одній вправі на кожну групу м’язів у кожному занятті.';
+  }
+
+  function render() {
+    const days = Number(count.value);
+    const plan = buildPlan(catalog, mode.value, days);
+    title.textContent = `${trainingFormats[mode.value].label} · ${days} ${days === 1 ? 'день' : days < 5 ? 'дні' : 'днів'}`;
+    const cards = plan.map((groups, day) => {
+      const card = document.createElement('li');
+      card.className = 'move-workout';
+      const heading = document.createElement('h4');
+      heading.textContent = `День ${day + 1}`;
+      card.append(heading);
+      for (const group of groups) {
+        const groupTitle = document.createElement('h5');
+        const source = document.createElement('a');
+        source.href = group.source;
+        source.target = '_blank';
+        source.rel = 'noopener';
+        source.textContent = group.label;
+        groupTitle.append(source);
+        const exercises = document.createElement('ul');
+        for (const name of group.exercises) {
+          const item = document.createElement('li');
+          item.textContent = name;
+          exercises.append(item);
+        }
+        card.append(groupTitle, exercises);
+      }
+      return card;
+    });
+    schedule.replaceChildren(...cards);
+    results.hidden = false;
+    return days;
+  }
 
   let saved;
   try {
     saved = JSON.parse(localStorage.getItem(storageKey));
   } catch {
-    // Apply defaults if the browser cannot read the saved plan.
+    // The generator works without storage.
   }
 
-  const plan = restorePlan(catalog, saved);
-  let activeDay = plan.days[0];
-  level.value = plan.level;
+  const hasSavedPlan = validSelection(saved?.mode, saved?.days);
+  if (hasSavedPlan) mode.value = saved.mode;
+  updateOptions(hasSavedPlan ? saved.days : 3);
+  if (hasSavedPlan) render();
 
-  const days = catalog.weekdays.map((day, index) => {
-    const shortcut = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'][index];
-    const label = document.createElement('label');
-    const check = document.createElement('input');
-    const caption = document.createElement('span');
-    check.type = 'checkbox';
-    check.setAttribute('aria-label', day);
-    caption.textContent = shortcut;
-    label.className = 'move-day-choice';
-    label.append(check, caption);
-    choices.append(label);
-
-    const link = document.createElement('button');
-    link.type = 'button';
-    link.className = 'move-day-link';
-    const name = document.createElement('span');
-    const detail = document.createElement('small');
-    name.textContent = day;
-    link.append(name, detail);
-    dayLinks.append(link);
-
-    check.addEventListener('change', () => {
-      plan.days = days.flatMap(({ check: item }, dayIndex) => item.checked ? [dayIndex] : []);
-      if (check.checked) activeDay = index;
-      updateSchedule();
-      save();
-    });
-    link.addEventListener('click', () => {
-      activeDay = index;
-      updateSchedule();
-    });
-    return { check, link, detail };
-  });
-
-  function save() {
+  mode.addEventListener('change', () => updateOptions(Number(count.value)));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const days = render();
+    status.textContent = `План готовий. ${title.textContent}.`;
     try {
-      localStorage.setItem(storageKey, JSON.stringify(plan));
+      localStorage.setItem(storageKey, JSON.stringify({ mode: mode.value, days }));
     } catch {
-      // The plan remains editable when browser storage is unavailable.
+      // The result stays available for the current visit.
     }
-  }
-
-  function currentWorkout() {
-    return plan.workouts[activeDay];
-  }
-
-  function updateTotals() {
-    const { count, minutes } = summarizePlan(plan);
-    totalCount.textContent = count;
-    totalMinutes.textContent = minutes;
-    summary.textContent = `Занять за тиждень: ${count}. Загалом: ${minutes} хв.`;
-  }
-
-  function updateDayButtons() {
-    days.forEach(({ check, link, detail }, index) => {
-      const selected = plan.days.includes(index);
-      check.checked = selected;
-      link.hidden = !selected;
-      link.setAttribute('aria-pressed', String(index === activeDay));
-      const workout = plan.workouts[index];
-      detail.textContent = `${activityNames.get(workout.activity)} · ${workout.duration} хв`;
-    });
-  }
-
-  function updateExerciseOptions() {
-    const workout = currentWorkout();
-    const matches = matchingExercises(catalog, workout.activity, equipment.value);
-    const available = matches.filter(item => !workout.exercises.includes(item.id));
-    const placeholder = available.length ? 'Обери вправу'
-      : matches.length ? 'Усі вправи додано' : 'Вправ за цим фільтром немає';
-    exerciseSelect.replaceChildren(new Option(placeholder, ''));
-    for (const item of available) exerciseSelect.add(new Option(item.label, item.id));
-    exerciseSelect.disabled = available.length === 0;
-    add.disabled = true;
-    example.disabled = matches.length === 0;
-  }
-
-  function updateExerciseList() {
-    const workout = currentWorkout();
-    const items = workout.exercises.map(id => {
-      const item = document.createElement('li');
-      const name = document.createElement('span');
-      const remove = document.createElement('button');
-      name.textContent = exerciseNames.get(id);
-      remove.type = 'button';
-      remove.className = 'move-remove';
-      remove.dataset.exercise = id;
-      remove.textContent = '×';
-      remove.setAttribute('aria-label', `Прибрати «${name.textContent}»`);
-      item.append(name, remove);
-      return item;
-    });
-    exerciseList.replaceChildren(...items);
-    emptyExercises.hidden = items.length > 0;
-    updateExerciseOptions();
-  }
-
-  function updateSchedule() {
-    if (!plan.days.includes(activeDay)) activeDay = plan.days[0];
-    updateDayButtons();
-    const hasDay = activeDay !== undefined;
-    editor.hidden = !hasDay;
-    dayLinks.hidden = !hasDay;
-    emptyPlan.hidden = hasDay;
-    updateTotals();
-    if (!hasDay) return;
-
-    const workout = currentWorkout();
-    dayTitle.textContent = catalog.weekdays[activeDay];
-    activity.value = workout.activity;
-    duration.value = String(workout.duration);
-    updateExerciseList();
-  }
-
-  level.addEventListener('change', () => {
-    plan.level = level.value;
-    save();
   });
-  planner.querySelector('#reset-days').addEventListener('click', () => {
-    plan.days = [...new Set(catalog.levels.find(item => item.id === plan.level).days)];
-    updateSchedule();
-    save();
-  });
-  activity.addEventListener('change', () => {
-    currentWorkout().activity = activity.value;
-    updateDayButtons();
-    updateExerciseOptions();
-    save();
-  });
-  duration.addEventListener('change', () => {
-    currentWorkout().duration = Number(duration.value);
-    updateDayButtons();
-    updateTotals();
-    save();
-  });
-  equipment.addEventListener('change', updateExerciseOptions);
-  exerciseSelect.addEventListener('change', () => { add.disabled = !exerciseSelect.value; });
-  add.addEventListener('click', () => {
-    const id = exerciseSelect.value;
-    if (!id) return;
-    currentWorkout().exercises.push(id);
-    updateExerciseList();
-    (exerciseSelect.disabled ? example : exerciseSelect).focus();
-    exerciseStatus.textContent = `Додано «${exerciseNames.get(id)}».`;
-    save();
-  });
-  example.addEventListener('click', () => {
-    const workout = currentWorkout();
-    const sample = exampleExercises(catalog, workout.activity, plan.level, equipment.value);
-    const missing = sample.filter(id => !workout.exercises.includes(id));
-    if (!missing.length) {
-      exerciseStatus.textContent = 'Вправи з цього прикладу вже є у занятті.';
-      return;
-    }
-    workout.exercises.push(...missing);
-    updateExerciseList();
-    exerciseStatus.textContent = 'Приклад вправ додано до заняття.';
-    save();
-  });
-  exerciseList.addEventListener('click', event => {
-    const remove = event.target.closest('[data-exercise]');
-    if (!remove) return;
-    const buttons = [...exerciseList.querySelectorAll('button')];
-    const index = buttons.indexOf(remove);
-    const id = remove.dataset.exercise;
-    const workout = currentWorkout();
-    workout.exercises = workout.exercises.filter(value => value !== id);
-    updateExerciseList();
-    const remaining = exerciseList.querySelectorAll('button');
-    const next = remaining[Math.min(index, remaining.length - 1)];
-    (next ?? (exerciseSelect.disabled ? equipment : exerciseSelect)).focus();
-    exerciseStatus.textContent = `Прибрано «${exerciseNames.get(id)}».`;
-    save();
-  });
-
-  updateSchedule();
   planner.hidden = false;
 }
 
 async function start() {
   retry.hidden = true;
-  loadMessage.textContent = 'Завантажуємо налаштування плану…';
-  let catalog;
+  loading.textContent = 'Завантажуємо каталог вправ…';
   try {
-    catalog = await loadCatalog(new URL('../data/move.json', import.meta.url));
+    initialize(await loadCatalog(new URL('../data/move.json', import.meta.url)));
+    loading.textContent = '';
   } catch {
-    loadMessage.textContent = 'Не вдалося завантажити налаштування плану.';
+    loading.textContent = 'Не вдалося завантажити каталог вправ.';
     retry.hidden = false;
-    return;
   }
-  initialize(catalog);
-  loadMessage.textContent = '';
 }
 
 retry.addEventListener('click', start);

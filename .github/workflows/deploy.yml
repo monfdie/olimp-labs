@@ -88,7 +88,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/olimp-lighthouse"
           url="https://olimp-labs.vercel.app/move.html"
           for attempt in {1..12}; do
-            if html=$(curl -fsS --max-time 15 "$url") && [[ "$html" == *'id="workout-editor"'* ]]; then
+            if html=$(curl -fsS --max-time 15 "$url") && [[ "$html" == *'id="generate-plan"'* ]]; then
               break
             fi
             if [ "$attempt" -eq 12 ]; then

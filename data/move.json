@@ -1,41 +1,70 @@
 {
-  "weekdays": ["Понеділок", "Вівторок", "Середа", "Четвер", "П’ятниця", "Субота", "Неділя"],
-  "levels": [
-    { "id": "beginner", "label": "Початковий", "days": [0, 3], "exampleSize": 2 },
-    { "id": "regular", "label": "Середній", "days": [0, 2, 4], "exampleSize": 3 },
-    { "id": "advanced", "label": "Досвідчений", "days": [0, 2, 4, 6], "exampleSize": 4 }
-  ],
-  "durations": [10, 15, 20, 25, 30, 45, 60],
-  "activities": [
-    { "id": "strength", "label": "Силове" },
-    { "id": "cardio", "label": "Кардіо" },
-    { "id": "mobility", "label": "Розтяжка" }
-  ],
-  "equipment": [
-    { "id": "none", "label": "Без обладнання" },
-    { "id": "dumbbells", "label": "З гантелями" },
-    { "id": "gym", "label": "У залі" }
-  ],
-  "exercises": [
-    { "id": "squats", "label": "Присідання", "activity": "strength", "equipment": "none" },
-    { "id": "push-ups", "label": "Віджимання", "activity": "strength", "equipment": "none" },
-    { "id": "plank", "label": "Планка", "activity": "strength", "equipment": "none" },
-    { "id": "reverse-lunges", "label": "Випади назад", "activity": "strength", "equipment": "none" },
-    { "id": "goblet-squat", "label": "Присідання з гантелею", "activity": "strength", "equipment": "dumbbells" },
-    { "id": "dumbbell-row", "label": "Тяга гантелі", "activity": "strength", "equipment": "dumbbells" },
-    { "id": "dumbbell-press", "label": "Жим гантелей", "activity": "strength", "equipment": "dumbbells" },
-    { "id": "leg-press", "label": "Жим ногами в тренажері", "activity": "strength", "equipment": "gym" },
-    { "id": "lat-pulldown", "label": "Тяга верхнього блока", "activity": "strength", "equipment": "gym" },
-    { "id": "brisk-walk", "label": "Швидка ходьба", "activity": "cardio", "equipment": "none" },
-    { "id": "step-jacks", "label": "Кроки вбік із підйомом рук", "activity": "cardio", "equipment": "none" },
-    { "id": "march", "label": "Ходьба на місці", "activity": "cardio", "equipment": "none" },
-    { "id": "treadmill", "label": "Ходьба на доріжці", "activity": "cardio", "equipment": "gym" },
-    { "id": "stationary-bike", "label": "Велотренажер", "activity": "cardio", "equipment": "gym" },
-    { "id": "elliptical", "label": "Орбітрек", "activity": "cardio", "equipment": "gym" },
-    { "id": "leg-stretch", "label": "Розтяжка ніг", "activity": "mobility", "equipment": "none" },
-    { "id": "back-stretch", "label": "Розтяжка спини", "activity": "mobility", "equipment": "none" },
-    { "id": "shoulder-stretch", "label": "Розтяжка плечей", "activity": "mobility", "equipment": "none" },
-    { "id": "easy-yoga", "label": "Спокійна йога", "activity": "mobility", "equipment": "none" }
-  ],
-  "defaults": { "level": "beginner", "duration": 30, "activity": "cardio" }
+  "groups": [
+    {
+      "id": "chest",
+      "label": "Груди",
+      "source": "https://www.muscleandstrength.com/exercises/chest",
+      "exercises": [
+        "Жим гантелей лежачи",
+        "Жим гантелей на похилій лаві",
+        "Розведення гантелей лежачи",
+        "Віджимання від підлоги"
+      ]
+    },
+    {
+      "id": "triceps",
+      "label": "Трицепс",
+      "source": "https://www.muscleandstrength.com/exercises/triceps",
+      "exercises": [
+        "Розгинання рук на верхньому блоці з прямою рукояткою",
+        "Розгинання рук із гантеллю з-за голови сидячи",
+        "Розгинання рук із гантелями лежачи",
+        "Віджимання вузьким хватом"
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Спина",
+      "source": "https://www.muscleandstrength.com/exercises/lats",
+      "exercises": [
+        "Тяга верхнього блока до грудей",
+        "Тяга гантелі однією рукою в нахилі",
+        "Тяга верхнього блока прямими руками",
+        "Підтягування"
+      ]
+    },
+    {
+      "id": "biceps",
+      "label": "Біцепс",
+      "source": "https://www.muscleandstrength.com/exercises/biceps",
+      "exercises": [
+        "Згинання рук із гантелями стоячи",
+        "Згинання рук «молоток»",
+        "Згинання рук із гантелями на похилій лаві",
+        "Концентроване згинання руки на біцепс"
+      ]
+    },
+    {
+      "id": "legs",
+      "label": "Ноги",
+      "source": "https://www.muscleandstrength.com/exercises/quads",
+      "exercises": [
+        "Присідання з гантеллю біля грудей",
+        "Жим ногами в тренажері",
+        "Випади назад із гантелями",
+        "Розгинання ніг у тренажері"
+      ]
+    },
+    {
+      "id": "shoulders",
+      "label": "Плечі",
+      "source": "https://www.muscleandstrength.com/exercises/shoulders",
+      "exercises": [
+        "Жим гантелей сидячи",
+        "Підйом гантелей у сторони",
+        "Розведення гантелей у нахилі",
+        "Жим гантелей стоячи"
+      ]
+    }
+  ]
 }

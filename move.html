@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Склади тижневий план тренувань за своїм рівнем, часом і видом активності." name="description"/>
+<meta content="Обери фулбоді або спліт і отримай список вправ для кожного тренувального дня." name="description"/>
 <meta content="#0d0f12" name="theme-color"/>
 <script src="js/theme.js"></script>
 <title>Рухайся — тижневий план тренувань | Olimp</title>
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="uk_UA"/>
 <meta property="og:site_name" content="Olimp"/>
 <meta property="og:title" content="Рухайся — тижневий план тренувань | Olimp"/>
-<meta property="og:description" content="Склади тижневий план тренувань за своїм рівнем, часом і видом активності."/>
+<meta property="og:description" content="Обери фулбоді або спліт і отримай список вправ для кожного тренувального дня."/>
 <meta property="og:url" content="https://olimp-labs.vercel.app/move.html"/>
 <meta property="og:image" content="https://olimp-labs.vercel.app/assets/images/olimp-social.jpg"/>
 <meta property="og:image:type" content="image/jpeg"/>
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Тренувальний зал Olimp із гантелями та лавою"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Рухайся — тижневий план тренувань | Olimp"/>
-<meta name="twitter:description" content="Склади тижневий план тренувань за своїм рівнем, часом і видом активності."/>
+<meta name="twitter:description" content="Обери фулбоді або спліт і отримай список вправ для кожного тренувального дня."/>
 <meta name="twitter:image" content="https://olimp-labs.vercel.app/assets/images/olimp-social.jpg"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -57,77 +57,40 @@
 <section class="move-intro" aria-labelledby="move-title">
   <div>
     <h1 id="move-title">Рухайся</h1>
-    <p>Обери зручні дні, підбери вправи для кожного заняття і склади власний тижневий план.</p>
+    <p>Обери фулбоді або спліт і отримай список вправ для кожного тренувального дня.</p>
   </div>
   <div class="move-photo">
     <img src="assets/images/move-640.webp" srcset="assets/images/move-640.webp 640w, assets/images/move-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 40px), 50vw" width="1200" height="600" alt="Спортсмен готується до вправ із гантелями в залі" fetchpriority="high">
   </div>
 </section>
 <section aria-labelledby="plan-title">
-  <h2 id="plan-title">Конструктор тижневого плану</h2>
+  <h2 id="plan-title">Генератор тижневого плану</h2>
   <p id="plan-loading" role="status"></p>
   <button class="move-reset" type="button" id="plan-retry" hidden>Спробувати ще раз</button>
-  <div class="move-layout" id="move-planner" hidden>
-    <div class="move-settings">
-      <h3>Мій тиждень</h3>
-      <label class="move-field" for="level">
-        <span>Рівень підготовки</span>
-        <select id="level" aria-describedby="level-help"></select>
-      </label>
-      <p id="level-help">Рівень визначає кількість вправ у прикладі.</p>
-
-      <fieldset class="move-schedule">
-        <legend>Дні тренувань</legend>
-        <div class="move-days" id="week-days"></div>
-      </fieldset>
-      <button class="move-reset" id="reset-days" type="button">Рекомендовані дні</button>
-
-      <dl class="move-totals">
-        <div><dt>Занять за тиждень</dt><dd id="plan-count"></dd></div>
-        <div><dt>Загалом хвилин</dt><dd id="plan-minutes"></dd></div>
-      </dl>
-      <p class="move-status" id="plan-total" role="status"></p>
-    </div>
-
-    <div class="move-week">
-      <h3>Налаштуй заняття</h3>
-      <div class="move-days" id="workout-days" role="group" aria-label="Заплановані дні"></div>
-      <p class="move-empty" id="plan-empty" hidden>Обери хоча б один день, щоб додати заняття.</p>
-      <section id="workout-editor" aria-labelledby="workout-title" hidden>
-        <h4 id="workout-title"></h4>
-        <div class="move-options">
-          <label class="move-field" for="activity">
-            <span>Тип заняття</span>
-            <select id="activity"></select>
-          </label>
-          <label class="move-field" for="duration">
-            <span>Тривалість</span>
-            <select id="duration"></select>
-          </label>
-        </div>
-
-        <div class="move-exercises">
-          <div class="move-exercise-heading">
-            <h5>Вправи</h5>
-            <button class="move-reset move-example" id="workout-example" type="button">Заповнити прикладом</button>
-          </div>
-          <label class="move-field" for="equipment">
-            <span>Обладнання</span>
-            <select id="equipment"><option value="">Будь-яке</option></select>
-          </label>
-          <div class="move-add-row">
-            <label class="move-field" for="exercise-option">
-              <span>Вправа з каталогу</span>
-              <select id="exercise-option"></select>
-            </label>
-            <button class="move-reset" id="exercise-add" type="button" disabled>Додати</button>
-          </div>
-          <p id="exercises-empty">Додай вправи зі списку або заповни заняття прикладом.</p>
-          <ul id="workout-exercises" aria-label="Вправи заняття"></ul>
-          <p class="move-status" id="exercise-status" role="status"></p>
-        </div>
-      </section>
-    </div>
+  <div id="move-planner" hidden>
+    <form class="move-settings" id="workout-generator">
+      <div class="move-controls">
+        <label class="move-field" for="workout-mode">
+          <span>Формат тренування</span>
+          <select id="workout-mode" name="mode" aria-describedby="format-help">
+            <option value="fullbody">Фулбоді</option>
+            <option value="split">Спліт</option>
+          </select>
+        </label>
+        <label class="move-field" for="workout-count">
+          <span>Днів на тиждень</span>
+          <select id="workout-count" name="days"></select>
+        </label>
+        <button class="move-generate" id="generate-plan" type="submit">Скласти план</button>
+      </div>
+      <p id="format-help"></p>
+    </form>
+    <p class="move-status" id="plan-status" role="status"></p>
+    <section class="move-results" id="workout-results" aria-labelledby="workout-results-title" hidden>
+      <h3 id="workout-results-title">Твій план</h3>
+      <ol class="move-workouts" id="workout-days"></ol>
+      <p class="move-source">Каталог вправ — <a href="https://www.muscleandstrength.com/exercises" target="_blank" rel="noopener">Muscle &amp; Strength</a>.</p>
+    </section>
   </div>
   <noscript><p>Увімкни JavaScript, щоб скласти план.</p></noscript>
 </section>
